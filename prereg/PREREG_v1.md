@@ -252,3 +252,49 @@ Toy networks only. The transformations are standard exact symmetries. No tooling
 - **No post-pilot changes.** None of the changes section 11 permits were made, because the local arm stops. If the Claude arm is approved, any change to the caps or prompt will be a further dated addendum made before any Claude run.
 - **Clock.** The run clock is `time.monotonic`, which on macOS does not advance during system sleep. See DEVIATIONS 1.
 
+**Addendum 2 (2026-11-29, G5 Claude arm, written before any Claude-arm task run; the user's go: "Go for Claude arm").** This is how the pre-registered Claude arm (section 7; G0 decision D3) is implemented, in harness/claude_arm.py, harness/build_claude.py and harness/run_plan.py. No local-arm file, cap, scoring rule or task-prompt content is changed.
+
+- **Model and session.** Each run is a fresh `claude -p` session of Claude Code (version logged per run; 2.1.269 at this addendum), model claude-opus-5-5, `--effort high`. Each session starts in an empty directory, /private/tmp/pyws/<run_id>/work, holding only blind/<task_id>/task.json. The proposer process gets a clean environment: HOME, USER, LOGNAME, LANG, TERM, PATH and a per-run TMPDIR. Nothing from the executing session reaches it. Flags:
+  - `--tools ""`: every built-in tool is off (file, shell, web, agent);
+  - `--strict-mcp-config` with an inline MCP config naming one server, `py`;
+  - `--setting-sources ""` and `--disable-slash-commands`;
+  - `--system-prompt` (replaces Claude Code's default system prompt);
+  - `--allowedTools` set to exactly the two tools, with `--permission-mode dontAsk`.
+
+  Claude Code's built-in plugins still load (agents-md, telemetry, privacy, plugin-authoring). They add no tool.
+- **OS enforcement.** The session runs under sandbox-exec. The profile denies reading and writing:
+  - ~/Claude, which contains the repository, truth/ included;
+  - all of ~/.claude/projects except this run's own session folder;
+  - ~/.claude file-history, todos and history;
+  - the executing session's scratch directory;
+  - the other run directories.
+
+  The profile is kept in the repository (runs/claude/<run_id>.sb), so the proposer cannot read it.
+- **Tools.** The only tools are `run_python(code)` and `submit(answer)`. They are served over MCP (HTTP on 127.0.0.1) by the run's host process, which runs outside the sandbox. That process drives the same SandboxKernel, metered RPC oracles and answer validation as the local arm. The kernel's scratch directory is /private/tmp/pyws/<run_id>/scratch. submit() called from run_python also works, as in the local arm.
+- **Canary (passed 2026-11-29, runs/claude_canary/canary-9c6b2aca*; no task data).** All 13 checks passed:
+  - the session's tool list is exactly the two tools, served by the one MCP server, with no agent tool;
+  - the model is pinned;
+  - the model's own attempts to read a canary file in the repository, list the repository and fetch https://example.com were all refused by the code sandbox;
+  - the canary token never appears in the transcript;
+  - the same OS profile refuses to read the canary file, list the repository and list ~/.claude/projects;
+  - the run files are outside the repository;
+  - neither the system prompt nor the working directory contains the study's name. For study runs this is also an assertion on the task prompt.
+
+  Starting a subagent is impossible because no agent tool is present; the model did not try. Earlier canary attempts were refused at login: one failed on a temp-directory permission, one ran under an expired CLI login, and one checked the launch text wrongly. They are kept, except for the first, which I deleted (STATUS, rule slip).
+- **Prompt.** The local arm's prompt (harness/prompt.py), with the code-block wording mapped to the tool:
+  - system: "Each reply you write may contain exactly one call to the run_python tool. Its code is run in a persistent session ...";
+  - task text: "Each run_python call may run ...", "all calls together", "per call", and "End by calling `submit(answer)`, either as the submit tool or from run_python, with".
+
+  Everything else is byte-identical. The forced message is "Time is up. Reply with a single tool call that submits your answer (the submit tool, or run_python calling submit(...))."
+- **Caps, mapped.**
+  - A reply is one tool call (run_python or submit); there are 12 in total.
+  - Each model response is capped at 6,144 output tokens, reasoning included (CLAUDE_CODE_MAX_OUTPUT_TOKENS).
+  - Calls are capped at 60 s each, 10 min of tool time in total, and 4,000 characters of output.
+  - Wall-clock: 30 min of time.monotonic from launch, the same clock as the local arm. The driver runs under `caffeinate -i`.
+  - "About 5 minutes remain." is appended once to the first tool output after 25 min.
+- **Forced turn.** At 30 min, after the 12th call has been answered, or if the session ends without an accepted answer, the session is stopped. A response in progress is lost, which matches the local arm's discarded turn. The session is then resumed once (`--resume`) with the forced message, `MAX_THINKING_TOKENS=0` (thinking off) and 512 output tokens. Only its first tool call counts, and it runs only if it submits (30 s of tool time). A 180 s limit applies.
+- **Runs.** harness/build_claude.py built fresh origins for the cells in section 4: p in {1e-5, 1e-12} x {O0, O2} x {W, B}, 4 runs per cell (4 origins per p, 1 run per task), plus 8 clean runs (2 origins at {O0, O2} x {W, B}). That makes 40 tasks and 40 runs, in a random plan order, executed one at a time.
+- **Not reproducible as in the local arm.** The Claude API takes no sampling seed. The plan seed is logged but has no effect.
+- **API errors.** If a session hits an API error (authentication, usage limit, outage), the run is recorded with its `api_errors` and the driver stops for the user's decision. Such a run is never re-run automatically.
+- **Scoring and analysis.** Scoring uses harness/score.py unchanged. The arm is analysed separately (section 7), with outcomes reported with and without forced-turn answers. Every transcript is audited: the Claude Code stream (runs/claude/<run_id>.stream.jsonl) and the cell log.
+

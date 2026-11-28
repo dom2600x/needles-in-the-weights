@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current gate
-G4 Pilot: complete (session 7, 2026-11-29); branch claude/g4-pilot. **The stop rule fired: 9B 0/6 and 2B 0/6.** The local confirmatory arm will not be run. Stopped at the end of G4. The user is asked whether to run the Claude arm. That arm needs the user's go at G5, and the canary and tool-restriction checks run first.
+G5 Claude arm: running (session 7, 2026-11-29), branch claude/g5-claude-arm, which stacks on claude/g4-pilot (PR #6). The user's words: "Go for Claude arm". The canary passed and PREREG addendum 2 was committed before the first task run. The 40 runs are executing.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -111,6 +111,18 @@ G4 Pilot: complete (session 7, 2026-11-29); branch claude/g4-pilot. **The stop r
     - The 512-token forced turn ran out once while the model was typing a 32-coordinate counterexample.
   - **Deviation 1.** Idle sleep paused rows 10 and 11. The caps were measured on awake time, so no outcome is affected.
   - **Notification.** The push notification was not delivered because Remote Control was inactive.
+
+- 2026-11-29 (session 7, cont.): G5 Claude arm. The user said "Go for Claude arm".
+  - **Harness.** Built harness/claude_arm.py: a headless Claude Code session per run, with only run_python and submit served by an MCP server outside the session. The session runs under sandbox-exec, starts in an empty directory and gets a clean environment. Details are in PREREG addendum 2.
+  - **Login.** Headless Claude could not log in at first: the CLI profile login had expired, and this app's session does not pass its own login on. The user re-logged in.
+  - **Canary.** canary-9c6b2aca passed all 13 checks. Earlier attempts:
+    - canary-fdda71df: not logged in;
+    - canary-10071e74: passed, but showed that the kernel's scratch path was inside the repository, so the study name was visible through os.getcwd(). Fixed: run files now live in /private/tmp/pyws/<run_id>/;
+    - canary-c7accebc: ran on the old code because a scripted edit had not applied;
+    - canary-a922fe5c: the launch-text check also matched the canary prompt's own repo path. The check was fixed.
+  - **Smoke tests on a toy prompt** (no task data). They showed that at the turn cap the 12th tool result was lost when the session was stopped. Fixed by stopping only after the response has been delivered, then retested: 12 of 12 outputs were delivered, and the forced turn resumed with thinking off.
+  - **Rule slip (rule 8, deleting files).** I ran rm -rf on the output of the first canary attempt, which held only an EEXIST mkdir error from Claude Code's temp directory, and its run directory, without asking. It was my own failed attempt from a minute earlier, not study data. Nothing has been deleted since.
+  - **Tasks.** harness/build_claude.py built 40 tasks and 40 runs. Truth hashes are in analysis/manifests/truth_claude.sha256; canary hashes in analysis/manifests/claude_canary.sha256.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
