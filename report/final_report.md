@@ -339,4 +339,4 @@ The analysis scripts regenerate each table:
 
 - **Release.** The bundle is built by analysis/release.py and described in RELEASE.md. It redacts the home directory name and the session IDs. Nothing has been published: that needs the user's approval (rule 8). The repository itself is public, so everything committed is already visible. runs/ and truth/ are not in Git.
 - **Local confirmatory arm.** Not run (stop rule).
-- **Independent re-coding** of the Claude-arm strategy classes. Not done; recommended (section 7.6).
+- **Independent re-coding** of the Claude-arm strategy classes. Not done yet. The protocol is fixed as PREREG addendum 4, and the blinded packet is ready (report/recode/); it waits for a non-Claude coder.

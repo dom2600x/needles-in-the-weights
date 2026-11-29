@@ -4,7 +4,7 @@
 G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
 
 Not done:
-- an independent re-coding of the Claude-arm strategy classes, which the report recommends.
+- the independent re-code of the Claude-arm strategy classes. The protocol is PREREG addendum 4 (610e057). The packet report/recode/packet.md is built and waits for the user to run it through a non-Claude chatbot.
 
 Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 and #8 are merged; PR #9 holds the later commits.
 
@@ -173,6 +173,15 @@ Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/need
   - **Check.** I downloaded the asset again and its sha256 matched.
   - **Not done.** There is no licence. The G5 gate's release step is otherwise complete.
 - 2026-11-29 (session 7, cont.): The user said "Add an MIT licence". Added LICENSE (MIT, copyright holder given as the GitHub account dom2600x) and a licence section in README.md and RELEASE.md. The file is attached to release study-v1 as a separate asset. The tarball is unchanged, so its published hash stays valid.
+
+- 2026-11-29 (session 7, cont.): Re-code packet. The user said "Build the packet". The user has no coder available, so a non-Claude chatbot, run by the user, is the coder.
+  - **Protocol.** PREREG addendum 4, committed as 610e057 before the packet existed.
+  - **Packet.**
+    - analysis/recode_packet.py built report/recode/packet.md once: 40 runs, labels shuffled with the OS random source, about 72k tokens.
+    - Removed: run and task IDs, p, the level, scores, categories, the hand audit and the model's prose. Paths and the study name are replaced by placeholders.
+    - The key is in runs/claude/recode_key.json (outside Git; hash in analysis/manifests/recode_key.sha256).
+    - A dry run in scratch first showed that a generic 16-hex ID pattern was erasing decimal digits in outputs. It was changed to exact run and task IDs before the real build.
+  - **Scorer.** analysis/recode_score.py logs every attempt, refuses a second complete table, and writes report/recode/agreement.md with comparisons (a) to (c) from addendum 4. It was tested on made-up tables in scratch only; no attempt is logged in the repository.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
