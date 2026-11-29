@@ -109,7 +109,7 @@ Intervals: Wilson 95%. 'excl. forced' counts forced-turn answers as failures.
 
 ## Audit and reading (2026-11-29; written by hand, not by analysis/claude_arm.py)
 
-All 40 runs ended with an accepted answer. There were no API errors and no harness crashes. Total wall-clock was about 60 min (23 to 175 s per run). The 30-minute cap never bound. Seven runs reached the 12-call cap and answered in the forced turn.
+All 40 runs ended with an accepted answer. There were no API errors and no harness crashes. Total wall-clock was about 60 min (23 to 175 s per run). The 30-minute cap never bound. Six runs reached the 12-call cap and answered in the forced turn (4 faulty, 2 clean).
 
 **Validity (PREREG 11).** I read all 23 flagged cells by hand. They contain:
 - 19 listings of `globals()`;

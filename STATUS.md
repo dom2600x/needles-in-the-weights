@@ -125,7 +125,7 @@ G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm (PR
   - **Tasks.** harness/build_claude.py built 40 tasks and 40 runs. Truth hashes are in analysis/manifests/truth_claude.sha256; canary hashes in analysis/manifests/claude_canary.sha256.
 
   - **Addendum 2** committed as 7dabc333bef24639ad0f14650613b030c1562449 (2026-11-28T23:25:46Z), before the first task run.
-  - **Runs.** 40 runs from 2026-11-28T23:25Z to 2026-11-29T00:25Z. Every run ended with an accepted answer; 7 of those were forced-turn answers. There were no API errors and no crashes.
+  - **Runs.** 40 runs from 2026-11-28T23:25Z to 2026-11-29T00:25Z. Every run ended with an accepted answer; 6 of those were forced-turn answers (corrected from 7 on 2026-11-29; runs.jsonl has 6 runs with stop_reason "turns"). There were no API errors and no crashes.
   - **Scoring.** analysis/claude_arm.py, after all runs had ended. Truth was read only through harness/score.py.
   - **Faulty networks:**
     - mode W succeeded 14/16: 4/4 at O0 for each p, 3/4 at O2 for each p;
