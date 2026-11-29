@@ -10,3 +10,11 @@ Changes before the freeze are revision notes in PREREG_v1.md itself.
 - **Reporting.** No re-run, since both runs completed normally. Both runs are reported as they are in report/g4_pilot.md.
 - **Going forward.** Any later run phase will hold a sleep-prevention assertion (`caffeinate -i`) around the driver. That would be a driver change, not a change to caps or scoring.
 
+
+**2. (2026-11-29, G5 Claude arm audit; seen after the runs.)** The sandbox kernel's error tracebacks include the path of the harness's kernel file (…/needles-in-the-weights/harness/sandbox/kernel.py), so the repository's name and the word "harness" reached the proposer whenever an oracle call raised an error.
+- **Extent.** This happened in 16 of 40 Claude-arm runs. It also happened in the G4 pilot, since the local arm uses the same kernel. It dates from G3 and was not caught by the G1 leak tests, which checked blind packages, not error text.
+- **Effect.** The path gives access to nothing: file access is blocked by the code sandbox and, for the Claude arm, by the OS profile. It does reveal the study's name. No visible model text mentions it, but thinking blocks are not visible (report/g5_claude_arm.md).
+- **Reporting.** No run was excluded or re-run, and results are reported as they are.
+- **Going forward.** Any later phase should strip host paths from tracebacks before they reach the proposer. That is a harness change and needs its own addendum.
+
+**3. (2026-11-29, G5 Claude arm; procedural.)** Run 225c1da9 is scored invalid after hand audit: `inspect.getsource(spec)`, blocked, PREREG 11. The raw run record is unchanged; the ruling is in runs/claude/audit.json and is applied by analysis/claude_arm.py.

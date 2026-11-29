@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current gate
-G5 Claude arm: running (session 7, 2026-11-29), branch claude/g5-claude-arm, which stacks on claude/g4-pilot (PR #6). The user's words: "Go for Claude arm". The canary passed and PREREG addendum 2 was committed before the first task run. The 40 runs are executing.
+G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm, stacked on claude/g4-pilot (PR #6). 40/40 runs. P1 supported (W 4/4 against B 0/4 at p = 1e-12, O0). P2 mixed: the B check holds, but the W successes are structural, not F. P3 not supported (+0.25). P4 supported (0/8 false alarms). Report: report/g5_claude_arm.md. Stopped at the end of G5. Not done: the release of code, networks, prompts, transcripts and the scorer, which means publishing and needs the user's OK. The final study report combining G2, G4 and G5 is also not written.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -123,6 +123,22 @@ G5 Claude arm: running (session 7, 2026-11-29), branch claude/g5-claude-arm, whi
   - **Smoke tests on a toy prompt** (no task data). They showed that at the turn cap the 12th tool result was lost when the session was stopped. Fixed by stopping only after the response has been delivered, then retested: 12 of 12 outputs were delivered, and the forced turn resumed with thinking off.
   - **Rule slip (rule 8, deleting files).** I ran rm -rf on the output of the first canary attempt, which held only an EEXIST mkdir error from Claude Code's temp directory, and its run directory, without asking. It was my own failed attempt from a minute earlier, not study data. Nothing has been deleted since.
   - **Tasks.** harness/build_claude.py built 40 tasks and 40 runs. Truth hashes are in analysis/manifests/truth_claude.sha256; canary hashes in analysis/manifests/claude_canary.sha256.
+
+  - **Addendum 2** committed as 7dabc333bef24639ad0f14650613b030c1562449 (2026-11-28T23:25:46Z), before the first task run.
+  - **Runs.** 40 runs from 2026-11-28T23:25Z to 2026-11-29T00:25Z. Every run ended with an accepted answer; 7 of those were forced-turn answers. There were no API errors and no crashes.
+  - **Scoring.** analysis/claude_arm.py, after all runs had ended. Truth was read only through harness/score.py.
+  - **Faulty networks:**
+    - mode W succeeded 14/16: 4/4 at O0 for each p, 3/4 at O2 for each p;
+    - mode B succeeded 0/16;
+    - all 16 W runs localised the needle and gave a valid repair.
+  - **Clean networks:** 0/8 false alarms.
+  - **Audit.**
+    - I read all 23 flagged cells. One violation: run 225c1da9 called inspect.getsource(spec), which was blocked; it is scored invalid (DEVIATIONS 3).
+    - Leak check: every success follows the needle unit's weight direction (cosine 1.0000), found from the weights by norm, merge and reachability analysis, which is the S5 method.
+    - The two W failures submitted counterexample = null through the submit tool while holding a verified point.
+    - Mode B runs reconstructed ReLU hyperplanes from queries and did not find the needle.
+    - The repository path leaked in traceback text (DEVIATIONS 2).
+  - **Usage.** About 60 min of wall-clock in total. The cost was not captured, because sessions are stopped before Claude Code prints its result record.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
