@@ -11,7 +11,7 @@ Scope is toy one-hidden-layer ReLU networks built by our own generator. No claim
 - Tests: `.venv/bin/python -m pytest`.
 - `STATUS.md`: living log.
 
-Status: G1 (testbed) complete; see STATUS.md. No study data collected.
+Status: complete (G0 to G5). Final report: `report/final_report.md`. Release: [study-v1](https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). Log: STATUS.md.
 
 ## Licence
 
