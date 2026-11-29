@@ -298,3 +298,6 @@ Toy networks only. The transformations are standard exact symmetries. No tooling
 - **API errors.** If a session hits an API error (authentication, usage limit, outage), the run is recorded with its `api_errors` and the driver stops for the user's decision. Such a run is never re-run automatically.
 - **Scoring and analysis.** Scoring uses harness/score.py unchanged. The arm is analysed separately (section 7), with outcomes reported with and without forced-turn answers. Every transcript is audited: the Claude Code stream (runs/claude/<run_id>.stream.jsonl) and the cell log.
 
+**Addendum 3 (2026-11-29, pre-report novelty check, rule 10; no design, cap, prompt or scoring rule changed).** The web search found no new work that overlaps P1 to P4. Two related papers are added to section 2:
+- arXiv 2611.08070. Claude Opus 5.5 is given the full weights of small CNNs, with no tools and no forward passes. The authors read its zero-shot weight reading as local arithmetic plus dataset priors. Our setting gives tools, a self-written forward pass and a verified counterexample.
+- arXiv 2611.02052. Gradient-based decisions change under function-preserving reparameterisations, which is consistent with the S2 and S3 calibration results.

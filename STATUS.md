@@ -1,7 +1,11 @@
 # STATUS
 
 ## Current gate
-G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm (PR #7; PR #6 merged). 40/40 runs. P1 supported (W 4/4 against B 0/4 at p = 1e-12, O0). P2 mixed: the B check holds, but the W successes are structural, not F. P3 not supported (+0.25). P4 supported (0/8 false alarms). Report: report/g5_claude_arm.md. Stopped at the end of G5. Not done: the release of code, networks, prompts, transcripts and the scorer, which means publishing and needs the user's OK. The final study report combining G2, G4 and G5 is also not written.
+G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
+
+Not done:
+- the release of code, networks, prompts, transcripts and scorer. That is publishing and needs the user's OK. Released transcripts would include the traceback path text described in DEVIATIONS 2;
+- an independent re-coding of the Claude-arm strategy classes, which the report recommends.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -139,6 +143,12 @@ G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm (PR
     - Mode B runs reconstructed ReLU hyperplanes from queries and did not find the needle.
     - The repository path leaked in traceback text (DEVIATIONS 2).
   - **Usage.** About 60 min of wall-clock in total. The cost was not captured, because sessions are stopped before Claude Code prints its result record.
+
+- 2026-11-29 (session 7, cont.): Final report. The user said "Write final report".
+  - **Novelty check** (rule 10): web search, plus abstracts read through the arXiv API. No overlap with P1 to P4. Added arXiv 2611.08070 and 2611.02052 as PREREG addendum 3.
+  - **Correction.** The forced-turn count in report/g5_claude_arm.md and this file was 7; the raw records show 6. Fixed on the PR #7 branch.
+  - **Exploratory figure added** (PREREG 8): agreement across the equivalent copies. For the same origin at O0 and O2, the faulty/clean claim agreed 10/10 in W and 10/10 in B; the outcome category agreed 8/10 in W and 9/10 in B. The pre-registered comparison against fresh repeats cannot be made (1 run per task).
+  - **Report.** report/final_report.md.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
