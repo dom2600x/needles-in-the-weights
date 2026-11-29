@@ -55,4 +55,4 @@ The Claude-arm runs cannot be replayed exactly, because the API takes no samplin
 
 ## Licence
 
-MIT (see LICENSE). The study-v1 bundle (dde6f46) was built before LICENSE was added. The licence file is attached to that release as a separate asset and applies to the whole bundle.
+MIT (see LICENSE). The study-v1.1 bundle (525e7ec) includes LICENSE. The study-v1 bundle (dde6f46) was built before LICENSE was added. The licence file is attached to that release as a separate asset and applies to the whole bundle.

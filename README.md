@@ -11,8 +11,8 @@ Scope is toy one-hidden-layer ReLU networks built by our own generator. No claim
 - Tests: `.venv/bin/python -m pytest`.
 - `STATUS.md`: living log.
 
-Status: complete (G0 to G5). Final report: `report/final_report.md`. Release: [study-v1](https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). Log: STATUS.md.
+Status: complete (G0 to G5). Final report: `report/final_report.md`. Release: [study-v1.1](https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1.1) (adds the independent re-code; the first release, [study-v1](https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1), is unchanged). Log: STATUS.md.
 
 ## Licence
 
-MIT (see LICENSE). The licence covers the code, prompts, networks, transcripts and other data in this repository and in the study-v1 release bundle. The bundle was built before LICENSE was added, so the file is attached to the release separately.
+MIT (see LICENSE). The licence covers the code, prompts, networks, transcripts and other data in this repository and in both release bundles. The study-v1.1 bundle includes LICENSE. The study-v1 bundle was built before LICENSE was added, so the file is attached to that release separately.

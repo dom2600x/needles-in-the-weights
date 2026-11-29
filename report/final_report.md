@@ -337,7 +337,7 @@ The analysis scripts regenerate each table:
 
 ## 10. Not done
 
-- **Release.** The bundle is built by analysis/release.py and described in RELEASE.md. It redacts the home directory name and the session IDs. Nothing has been published: that needs the user's approval (rule 8). The repository itself is public, so everything committed is already visible. runs/ and truth/ are not in Git.
+- **Release.** Done. The bundle is built by analysis/release.py and described in RELEASE.md. It redacts the home directory name and the session IDs. There are two releases: study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1, dde6f46), and study-v1.1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1.1, 525e7ec), which adds the independent re-code and the label key. runs/ and truth/ are not in Git; they are in the bundles.
 - **Local confirmatory arm.** Not run (stop rule).
 - **Independent re-coding** (done 2026-11-29; report/recode/agreement.md). The coder was ChatGPT (GPT-6 Auto), as shown in its interface, run by the user on the blinded packet (PREREG addendum 4). Attempt 1 was complete and is the one scored. Results:
   - It coded all 14 successes as reading the weights (answer_from R), not search (0 of 14 F). Both readings are therefore unchanged: P2's F part is not supported (0 of 4), and P1 stands (0 of 4 F-large at p = 1e-12, O0).

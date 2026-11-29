@@ -1,12 +1,14 @@
 # STATUS
 
 ## Current gate
-G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
+Study complete (G0 to G5, plus the independent re-code). Final report: report/final_report.md, merged into main. The report combines G2, G4, G5 and the re-code.
 
 Not done:
 - nothing from the plan. The independent re-code (PREREG addendum 4) is done: report/recode/agreement.md. The coder was ChatGPT (GPT-6 Auto), as shown in its interface.
 
-Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 and #8 are merged; PR #9 holds the later commits.
+Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 to #11 are merged.
+
+Re-released 2026-11-29 as study-v1.1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1.1). The tag is at 525e7ec on main. Assets: needles-in-the-weights-525e7ec.tar.gz (sha256 ac4d61225b39c38e…) and its .sha256 file. It adds the re-code, the label key and LICENSE. study-v1's assets are unchanged; its notes now point to v1.1.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -188,6 +190,10 @@ Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/need
   - (c) weak agreement with the pattern classes (F kappa 0.11, O kappa 0.05). The coder called B-mode random sampling O.
   - The user then named the coder as ChatGPT (GPT-6 Auto), as shown in its interface. This was added by hand to agreement.md and the report. attempts.jsonl keeps the label as it was logged.
   - The scorer in the working tree lacked the --not-coded option that is in the committed version (an uncommitted local change, left as it was). The flag was not used, so the result is the same under either version.
+- 2026-11-29 (session 7, cont.): Cleanup and re-release. The user said "Yes, clean up": the uncommitted scorer edit was discarded, and the stale dist/needles-in-the-weights-30351de folder and tarball were moved to the Trash. The user said "Update the release with the re-code results".
+  - analysis/release.py built the bundle at 525e7ec.
+  - Checked in a fresh copy: the tables regenerate (hand-audit sections excepted, as RELEASE.md says), recode_score --out reproduces agreement.md, and 214 tests pass.
+  - Published as a new release, study-v1.1, rather than replacing study-v1's assets, so that release's hashes stay valid. The downloaded asset's hash matches. A pointer line was added to study-v1's notes.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
