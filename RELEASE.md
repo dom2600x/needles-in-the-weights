@@ -38,11 +38,16 @@ RELEASE_REDACTIONS.tsv lists every redacted file with its sha256 before redactio
 
 ## Reproducing the tables
 
-From the bundle root, with Python 3.13 and numpy (see PREREG_v1 section 13 for versions):
+Set up the environment in the bundle root. The sandbox runs its kernel from `<bundle>/.venv`, so the venv must be there.
 ```
-python -m analysis.g2_tables
-python -m analysis.pilot
-python -m analysis.claude_arm
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+The pins are the study's exact environment. Scoring, the analyses and the tests need only numpy, scipy and pytest. The sandbox tests need macOS (sandbox-exec). Then:
+```
+.venv/bin/python -m analysis.g2_tables
+.venv/bin/python -m analysis.pilot
+.venv/bin/python -m analysis.claude_arm
 ```
 The scripts rewrite runs/*/scores.jsonl and the generated parts of report/. The hand-written audit sections of report/g4_pilot.md and report/g5_claude_arm.md are not regenerated, so the scripts replace those reports with their generated parts only.
 

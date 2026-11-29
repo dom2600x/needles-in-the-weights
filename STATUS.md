@@ -7,6 +7,8 @@ Not done:
 - the release of code, networks, prompts, transcripts and scorer. That is publishing and needs the user's OK. Released transcripts would include the traceback path text described in DEVIATIONS 2;
 - an independent re-coding of the Claude-arm strategy classes, which the report recommends.
 
+Release bundle: built locally by analysis/release.py into dist/ (not in Git) and described in RELEASE.md. Not published.
+
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
 - 2026-11-23 (session 2, 13:30Z): Started G0.
@@ -149,6 +151,23 @@ Not done:
   - **Correction.** The forced-turn count in report/g5_claude_arm.md and this file was 7; the raw records show 6. Fixed on the PR #7 branch.
   - **Exploratory figure added** (PREREG 8): agreement across the equivalent copies. For the same origin at O0 and O2, the faulty/clean claim agreed 10/10 in W and 10/10 in B; the outcome category agreed 8/10 in W and 9/10 in B. The pre-registered comparison against fresh repeats cannot be made (1 run per task).
   - **Report.** report/final_report.md.
+
+- 2026-11-29 (session 7, cont.): Release prepared. The user said "Prepare the release". Nothing published.
+  - **Repository visibility.** dom2600x/needles-in-the-weights is already public, so every pushed commit, blind tasks included, is already visible. The new material is runs/ and truth/.
+  - **Personal-data scan** of runs/ and truth/:
+    - the home directory name appeared in 150 files: Claude Code stream records, sandbox profiles and kernel tracebacks;
+    - Claude Code session and message UUIDs: 3,732 distinct;
+    - no email address, hostname or account identifier was found (apiKeySource is "none").
+    - Both kinds are redacted in the bundle, in text files only. Pre-redaction hashes are listed per file.
+  - **DEVIATIONS 4.** The task runs and the passing canary used Claude Code 2.1.332, not 2.1.269 as addendum 2 says. The final report is corrected.
+  - **Bundle.**
+    - Contents: git archive of HEAD, plus truth/ and runs/, without scratch directories. 398 files, 9.8 MB compressed.
+    - The bundle is checked automatically for personal paths.
+    - Added requirements.txt with the study's exact environment.
+  - **Verification**, in a scratch copy of the bundle:
+    - regenerated scores and tables (Claude arm, pilot, G2 runs 1 and 2, checks.json, and the generated parts of the G4 and G5 reports) are byte-identical to the originals;
+    - 214 tests pass, with a fresh venv holding only numpy, scipy and pytest.
+  - **Left over.** dist/needles-in-the-weights-30351de, the first build before requirements.txt was added, is still on disk. I have not deleted it.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
