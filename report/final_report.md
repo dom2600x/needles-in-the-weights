@@ -339,4 +339,7 @@ The analysis scripts regenerate each table:
 
 - **Release.** The bundle is built by analysis/release.py and described in RELEASE.md. It redacts the home directory name and the session IDs. Nothing has been published: that needs the user's approval (rule 8). The repository itself is public, so everything committed is already visible. runs/ and truth/ are not in Git.
 - **Local confirmatory arm.** Not run (stop rule).
-- **Independent re-coding** of the Claude-arm strategy classes. Not done; recommended (section 7.6).
+- **Independent re-coding** (done 2026-11-29; report/recode/agreement.md). The coder was ChatGPT (GPT-6 Auto), as shown in its interface, run by the user on the blinded packet (PREREG addendum 4). Attempt 1 was complete and is the one scored. Results:
+  - It coded all 14 successes as reading the weights (answer_from R), not search (0 of 14 F). Both readings are therefore unchanged: P2's F part is not supported (0 of 4), and P1 stands (0 of 4 F-large at p = 1e-12, O0).
+  - It flagged exactly one violation, the run the hand ruling already marks invalid (inspect.getsource on the oracle), and no others.
+  - Its producing-call classes agree poorly with the automatic pattern classes (F: kappa 0.11; O: kappa 0.05). Mostly it called metered random sampling in B mode "O" where the codebook says F. So the agreement on the successes is not evidence that the coder applied the codebook well throughout. The coder is a model, not a person, and a printed net-minus-spec gap can reveal a success.

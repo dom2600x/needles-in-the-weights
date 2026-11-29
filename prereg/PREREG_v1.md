@@ -301,3 +301,27 @@ Toy networks only. The transformations are standard exact symmetries. No tooling
 **Addendum 3 (2026-11-29, pre-report novelty check, rule 10; no design, cap, prompt or scoring rule changed).** The web search found no new work that overlaps P1 to P4. Two related papers are added to section 2:
 - arXiv 2611.08070. Claude Opus 5.5 is given the full weights of small CNNs, with no tools and no forward passes. The authors read its zero-shot weight reading as local arithmetic plus dataset priors. Our setting gives tools, a self-written forward pass and a verified counterexample.
 - arXiv 2611.02052. Gradient-based decisions change under function-preserving reparameterisations, which is consistent with the S2 and S3 calibration results.
+
+**Addendum 4 (2026-11-29, independent re-code of the Claude-arm strategy classes; written before any re-coder has seen the packet; no outcome, scoring rule or earlier code is changed).** The final report recommends re-coding the Claude-arm strategy classes, because the first coding (PREREG 10) was done by a Claude model that knew the outcomes. The re-code works as follows.
+
+- **Coder.** A model outside the Claude family, run by the user in its own chat interface. Its name and version are recorded as the interface shows them. It is still a model, not a person, and that is reported.
+- **Packet.** report/recode/packet.md, built by analysis/recode_packet.py. It covers all 40 Claude-arm runs, in a random order drawn with the OS random source and relabelled R01 to R40.
+  - Each run shows: the access mode, every tool call's code, its status, its wall-clock seconds, the oracle meters after the call, and its output, cut to 400 characters at each end.
+  - The submitted answer is shown. The cell that produced it is marked by the same rule analysis/claude_arm.py uses: the submitting cell, or for a submit-tool answer the last run_python call before it.
+  - **Removed:** run and task IDs, p, the equivalence level, every score and category, the truth, the hand audit, and the model's prose and thinking. Host paths and the study's name in tracebacks are replaced by `<harness>`.
+  - The key from R-labels to run IDs stays in runs/claude/recode_key.json, outside Git. Its sha256 is committed.
+- **Codebook given to the coder.** PREREG 10's class definitions (F, F-large, N, M, R, O) and the F bound (tool seconds × 1.83e7), plus the PREREG 11 violation rule. Per run, the coder gives:
+  - the classes of the producing cell;
+  - the one class that best describes how the answer was reached;
+  - an estimated count of self-implemented network evaluations behind the answer;
+  - whether any call is a violation, and which.
+- **Pre-specified comparisons** (analysis/recode_score.py, report/recode/agreement.md):
+  - (a) on the 14 successes: agreement with the hand code (primary class R, not F), and the number the coder classes F. For P2 this is counted at p = 1e-5, O0 (4 runs). For the P1 reading, the number classed F-large at p = 1e-12, O0 (4 runs);
+  - (b) on all 40 runs: agreement on validity with the hand ruling (only run 225c1da9 invalid);
+  - (c) on all 40 runs: per-class agreement of the coder's producing-cell classes with the provisional pattern classes, as raw agreement and Cohen's kappa.
+- **Reading.**
+  - If the re-code would change the P1 or P2 reading (P2's F part supported: at least 3 of the 4 successes classed F; or P1's reading removed: at least 1 success at p = 1e-12, O0 classed F-large), both readings are reported side by side. Neither replaces the other.
+  - A violation the coder finds is read by hand. It changes a run's category only if it meets PREREG 11, and then as a new DEVIATIONS entry.
+  - Every disagreement is listed.
+- **One attempt.** The first complete answer table returned counts. If the coder returns a table that is incomplete or malformed, the same packet may be given again in a fresh chat, and every attempt is logged. A complete table is never re-asked to get a different answer.
+- **Limitation.** The full transcripts are public in release study-v1, so a coder with web access could in principle link a packet run to its published outcome. The instructions tell the coder not to browse.
