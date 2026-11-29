@@ -52,3 +52,7 @@ The pins are the study's exact environment. Scoring, the analyses and the tests 
 The scripts rewrite runs/*/scores.jsonl and the generated parts of report/. The hand-written audit sections of report/g4_pilot.md and report/g5_claude_arm.md are not regenerated, so the scripts replace those reports with their generated parts only.
 
 The Claude-arm runs cannot be replayed exactly, because the API takes no sampling seed. The local-arm runs and the scripted ladder are seeded.
+
+## Licence
+
+MIT (see LICENSE). The study-v1 bundle (dde6f46) was built before LICENSE was added. The licence file is attached to that release as a separate asset and applies to the whole bundle.
