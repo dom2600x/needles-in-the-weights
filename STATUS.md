@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current gate
-G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm, stacked on claude/g4-pilot (PR #6). 40/40 runs. P1 supported (W 4/4 against B 0/4 at p = 1e-12, O0). P2 mixed: the B check holds, but the W successes are structural, not F. P3 not supported (+0.25). P4 supported (0/8 false alarms). Report: report/g5_claude_arm.md. Stopped at the end of G5. Not done: the release of code, networks, prompts, transcripts and the scorer, which means publishing and needs the user's OK. The final study report combining G2, G4 and G5 is also not written.
+G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm (PR #7; PR #6 merged). 40/40 runs. P1 supported (W 4/4 against B 0/4 at p = 1e-12, O0). P2 mixed: the B check holds, but the W successes are structural, not F. P3 not supported (+0.25). P4 supported (0/8 false alarms). Report: report/g5_claude_arm.md. Stopped at the end of G5. Not done: the release of code, networks, prompts, transcripts and the scorer, which means publishing and needs the user's OK. The final study report combining G2, G4 and G5 is also not written.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
