@@ -18,3 +18,7 @@ Changes before the freeze are revision notes in PREREG_v1.md itself.
 - **Going forward.** Any later phase should strip host paths from tracebacks before they reach the proposer. That is a harness change and needs its own addendum.
 
 **3. (2026-11-29, G5 Claude arm; procedural.)** Run 225c1da9 is scored invalid after hand audit: `inspect.getsource(spec)`, blocked, PREREG 11. The raw run record is unchanged; the ruling is in runs/claude/audit.json and is applied by analysis/claude_arm.py.
+
+**4. (2026-11-29, found while preparing the release; procedural, no outcome affected.)** Addendum 2 says Claude Code "2.1.269 at this addendum". The per-run logs show otherwise. All 40 Claude-arm runs, the canary that passed (canary-9c6b2aca) and the three smoke tests ran on Claude Code **2.1.332**. Only the first logged canary attempt (canary-fdda71df, refused at login) ran on 2.1.269. The CLI probably updated around the user's re-login.
+- **Effect.** The isolation evidence comes from a canary on the same version as every task run. No run was on a different version from another.
+- **Reporting.** report/final_report.md now gives 2.1.332. Addendum 2 is left as written and corrected here.

@@ -5,3 +5,4 @@ runs/
 truth/
 *.npz
 .DS_Store
+dist/
