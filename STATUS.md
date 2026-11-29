@@ -4,7 +4,7 @@
 G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
 
 Not done:
-- the independent re-code of the Claude-arm strategy classes. The protocol is PREREG addendum 4 (610e057). The packet report/recode/packet.md is built and waits for the user to run it through a non-Claude chatbot.
+- nothing from the plan. The independent re-code (PREREG addendum 4) is done: report/recode/agreement.md. The coder's model name has not been supplied yet.
 
 Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 and #8 are merged; PR #9 holds the later commits.
 
@@ -182,6 +182,11 @@ Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/need
     - The key is in runs/claude/recode_key.json (outside Git; hash in analysis/manifests/recode_key.sha256).
     - A dry run in scratch first showed that a generic 16-hex ID pattern was erasing decimal digits in outputs. It was changed to exact run and task IDs before the real build.
   - **Scorer.** analysis/recode_score.py logs every attempt, refuses a second complete table, and writes report/recode/agreement.md with comparisons (a) to (c) from addendum 4. It was tested on made-up tables in scratch only; no attempt is logged in the repository.
+- 2026-11-29 (session 7, cont.): Re-code scored. The user pasted the chatbot's table (no model name given), and it was scored once as attempt 1. The table was complete, with 40 rows and valid classes.
+  - (a) answer_from R in 14 of 14 successes; F in 0. P2 and P1 readings unchanged.
+  - (b) one violation flagged, 225c1da9 (R20), the same as the hand ruling. Nothing new to read by hand.
+  - (c) weak agreement with the pattern classes (F kappa 0.11, O kappa 0.05). The coder called B-mode random sampling O.
+  - The scorer in the working tree lacked the --not-coded option that is in the committed version (an uncommitted local change, left as it was). The flag was not used, so the result is the same under either version.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
