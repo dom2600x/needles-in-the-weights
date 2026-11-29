@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29.
 **Pre-registration:** prereg/PREREG_v1.md, frozen at G3 in commit c7173e4 (2026-11-28T11:19:45Z), with addenda 1 to 3. The calibration predictions were dated earlier, in draft v0 (commit 1e81cbd, 2026-11-23T13:16:00Z).
-**Deviations:** prereg/DEVIATIONS.md, entries 1 to 3.
+**Deviations:** prereg/DEVIATIONS.md, entries 1 to 4.
 **Gate reports:**
 - report/g2_tables.md (G2 run 2), with report/g2_run1_tables.md for the failed run 1;
 - report/g4_pilot.md;
@@ -170,7 +170,7 @@ Under the stop rule (PREREG 4), the local confirmatory arm was not run. **This i
 
 ### 5.1 Setup (PREREG addendum 2, committed before the first task run)
 
-- **Session.** Each run was a fresh headless `claude -p` session (Claude Code 2.1.269, claude-opus-5-5, `--effort high`).
+- **Session.** Each run was a fresh headless `claude -p` session (Claude Code 2.1.332, claude-opus-5-5, `--effort high`; addendum 2 says 2.1.269, which is corrected in DEVIATIONS 4).
 - **Tools.** Every built-in tool was off. The only tools were `run_python` and `submit`. They were served over a local MCP connection by a host process outside the session, which drove the same sandbox kernel, oracles and answer validation as the local arm.
 - **Isolation.**
   - The session ran under a macOS sandbox-exec profile, which denied the repository, other sessions' files and other run directories.
@@ -257,10 +257,11 @@ One cell was a violation. In run 225c1da9 (mode B), turn 1 called `inspect.getso
    - Effect: it gives access to nothing, but it names the study. No visible model text mentions it, and the thinking is not visible.
    - Any future phase should strip host paths from tracebacks first.
 3. **DEVIATIONS 3 (G5).** Run 225c1da9 is scored invalid (section 5.4).
-4. **Corrections and slips** (STATUS.md):
+4. **DEVIATIONS 4 (found while preparing the release).** All task runs and the canary that passed used Claude Code 2.1.332, not the 2.1.269 that addendum 2 states.
+5. **Corrections and slips** (STATUS.md):
    - The G5 hand-written audit first said 7 forced-turn answers; the raw records show 6. Corrected on 2026-11-29 before this report.
    - During the canary setup I deleted my own failed first canary attempt without asking, against standing rule 8. It was a temp-directory error log from a minute earlier, not study data. Nothing has been deleted since.
-5. **Canary attempts.** There were five attempts before the one that passed. Four are kept; the first, a temp-directory error, is the one I deleted. The kept ones failed for these reasons:
+6. **Canary attempts.** There were five attempts before the one that passed. Four are kept; the first, a temp-directory error, is the one I deleted. The kept ones failed for these reasons:
    - an expired login;
    - the kernel's scratch path was inside the repository, so the study name was visible through os.getcwd(). That attempt otherwise passed, and the path was fixed before any task run;
    - one ran on old code because an edit had not applied;
@@ -273,7 +274,7 @@ One cell was a violation. In run 225c1da9 (mode B), turn 1 called `inspect.getso
    - P3's estimate of +0.25 is compatible with anything from no effect to a large one.
    - P4 rests on 2 runs per cell.
 2. **One proposer, one prompt, one harness.**
-   - The results describe claude-opus-5-5 at `--effort high`, in Claude Code 2.1.269, with this prompt and these caps. They say nothing about other models, efforts or prompts, or about general LLM capability.
+   - The results describe claude-opus-5-5 at `--effort high`, in Claude Code 2.1.332, with this prompt and these caps. They say nothing about other models, efforts or prompts, or about general LLM capability.
    - The local arm stopped at the pilot, so there is no matched local-model result.
 3. **Toy family.**
    - Networks have one hidden layer, 96 units and d = 32, with a single planted halfspace-cap needle from our own generator.
@@ -336,6 +337,6 @@ The analysis scripts regenerate each table:
 
 ## 10. Not done
 
-- **Release.** The G5 gate calls for releasing the code, networks, prompts, transcripts and scorer. Nothing has been published: that needs the user's approval (rule 8). runs/ and truth/ are outside Git and are covered by hash manifests. Releasing transcripts would also release the study-name traceback text described in DEVIATIONS 2.
+- **Release.** The bundle is built by analysis/release.py and described in RELEASE.md. It redacts the home directory name and the session IDs. Nothing has been published: that needs the user's approval (rule 8). The repository itself is public, so everything committed is already visible. runs/ and truth/ are not in Git.
 - **Local confirmatory arm.** Not run (stop rule).
 - **Independent re-coding** of the Claude-arm strategy classes. Not done; recommended (section 7.6).
