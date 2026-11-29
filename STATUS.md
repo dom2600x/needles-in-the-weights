@@ -4,7 +4,7 @@
 G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
 
 Not done:
-- nothing from the plan. The independent re-code (PREREG addendum 4) is done: report/recode/agreement.md. The coder's model name has not been supplied yet.
+- nothing from the plan. The independent re-code (PREREG addendum 4) is done: report/recode/agreement.md. The coder was ChatGPT (GPT-6 Auto), as shown in its interface.
 
 Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 and #8 are merged; PR #9 holds the later commits.
 
@@ -186,6 +186,7 @@ Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/need
   - (a) answer_from R in 14 of 14 successes; F in 0. P2 and P1 readings unchanged.
   - (b) one violation flagged, 225c1da9 (R20), the same as the hand ruling. Nothing new to read by hand.
   - (c) weak agreement with the pattern classes (F kappa 0.11, O kappa 0.05). The coder called B-mode random sampling O.
+  - The user then named the coder as ChatGPT (GPT-6 Auto), as shown in its interface. This was added by hand to agreement.md and the report. attempts.jsonl keeps the label as it was logged.
   - The scorer in the working tree lacked the --not-coded option that is in the committed version (an uncommitted local change, left as it was). The flag was not used, so the result is the same under either version.
 
 ## Blockers

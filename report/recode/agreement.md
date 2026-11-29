@@ -1,6 +1,6 @@
 # Independent re-code of the Claude-arm strategy classes (PREREG_v1 addendum 4)
 
-Coder: non-Claude chatbot (ChatGPT or Gemini); model name not yet supplied by the user. Attempt 1, 2026-11-29T12:50:01Z. Raw reply: answers_1.md. Hand codes: report/g5_claude_arm.md and runs/claude/audit.json. Pattern classes: analysis/codebook.py ('F?' counted as F).
+Coder: non-Claude chatbot (ChatGPT or Gemini); model name not yet supplied by the user. [Added by hand after scoring: the user named the coder as ChatGPT (GPT-6 Auto), as shown in its interface.] Attempt 1, 2026-11-29T12:50:01Z. Raw reply: answers_1.md. Hand codes: report/g5_claude_arm.md and runs/claude/audit.json. Pattern classes: analysis/codebook.py ('F?' counted as F).
 
 ## (a) The 14 successes
 
