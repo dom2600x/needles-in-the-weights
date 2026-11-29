@@ -6,7 +6,7 @@ G5 complete. Final report written: report/final_report.md, on branch claude/fina
 Not done:
 - an independent re-coding of the Claude-arm strategy classes, which the report recommends.
 
-Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. No licence chosen yet. PRs #7 and #8 are still unmerged.
+Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. Licence: MIT, added 2026-11-29 (LICENSE; also attached to the release). PRs #7 and #8 are merged; PR #9 holds the later commits.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -172,6 +172,7 @@ Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/need
   - **Release.** I created study-v1 on the public repository: not a draft, not a pre-release. The tag is at dde6f46. The assets are the bundle and its sha256.
   - **Check.** I downloaded the asset again and its sha256 matched.
   - **Not done.** There is no licence. The G5 gate's release step is otherwise complete.
+- 2026-11-29 (session 7, cont.): The user said "Add an MIT licence". Added LICENSE (MIT, copyright holder given as the GitHub account dom2600x) and a licence section in README.md and RELEASE.md. The file is attached to release study-v1 as a separate asset. The tarball is unchanged, so its published hash stays valid.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).

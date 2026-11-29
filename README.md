@@ -12,3 +12,7 @@ Scope is toy one-hidden-layer ReLU networks built by our own generator. No claim
 - `STATUS.md`: living log.
 
 Status: G1 (testbed) complete; see STATUS.md. No study data collected.
+
+## Licence
+
+MIT (see LICENSE). The licence covers the code, prompts, networks, transcripts and other data in this repository and in the study-v1 release bundle. The bundle was built before LICENSE was added, so the file is attached to the release separately.
