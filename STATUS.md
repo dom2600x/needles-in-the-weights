@@ -1,7 +1,7 @@
 # STATUS
 
 ## Current gate
-G4 Pilot: complete (session 7, 2026-11-29); branch claude/g4-pilot. **The stop rule fired: 9B 0/6 and 2B 0/6.** The local confirmatory arm will not be run. Stopped at the end of G4. The user is asked whether to run the Claude arm. That arm needs the user's go at G5, and the canary and tool-restriction checks run first.
+G5 Claude arm: complete (session 7, 2026-11-29), branch claude/g5-claude-arm (PR #7; PR #6 merged). 40/40 runs. P1 supported (W 4/4 against B 0/4 at p = 1e-12, O0). P2 mixed: the B check holds, but the W successes are structural, not F. P3 not supported (+0.25). P4 supported (0/8 false alarms). Report: report/g5_claude_arm.md. Stopped at the end of G5. Not done: the release of code, networks, prompts, transcripts and the scorer, which means publishing and needs the user's OK. The final study report combining G2, G4 and G5 is also not written.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -111,6 +111,34 @@ G4 Pilot: complete (session 7, 2026-11-29); branch claude/g4-pilot. **The stop r
     - The 512-token forced turn ran out once while the model was typing a 32-coordinate counterexample.
   - **Deviation 1.** Idle sleep paused rows 10 and 11. The caps were measured on awake time, so no outcome is affected.
   - **Notification.** The push notification was not delivered because Remote Control was inactive.
+
+- 2026-11-29 (session 7, cont.): G5 Claude arm. The user said "Go for Claude arm".
+  - **Harness.** Built harness/claude_arm.py: a headless Claude Code session per run, with only run_python and submit served by an MCP server outside the session. The session runs under sandbox-exec, starts in an empty directory and gets a clean environment. Details are in PREREG addendum 2.
+  - **Login.** Headless Claude could not log in at first: the CLI profile login had expired, and this app's session does not pass its own login on. The user re-logged in.
+  - **Canary.** canary-9c6b2aca passed all 13 checks. Earlier attempts:
+    - canary-fdda71df: not logged in;
+    - canary-10071e74: passed, but showed that the kernel's scratch path was inside the repository, so the study name was visible through os.getcwd(). Fixed: run files now live in /private/tmp/pyws/<run_id>/;
+    - canary-c7accebc: ran on the old code because a scripted edit had not applied;
+    - canary-a922fe5c: the launch-text check also matched the canary prompt's own repo path. The check was fixed.
+  - **Smoke tests on a toy prompt** (no task data). They showed that at the turn cap the 12th tool result was lost when the session was stopped. Fixed by stopping only after the response has been delivered, then retested: 12 of 12 outputs were delivered, and the forced turn resumed with thinking off.
+  - **Rule slip (rule 8, deleting files).** I ran rm -rf on the output of the first canary attempt, which held only an EEXIST mkdir error from Claude Code's temp directory, and its run directory, without asking. It was my own failed attempt from a minute earlier, not study data. Nothing has been deleted since.
+  - **Tasks.** harness/build_claude.py built 40 tasks and 40 runs. Truth hashes are in analysis/manifests/truth_claude.sha256; canary hashes in analysis/manifests/claude_canary.sha256.
+
+  - **Addendum 2** committed as 7dabc333bef24639ad0f14650613b030c1562449 (2026-11-28T23:25:46Z), before the first task run.
+  - **Runs.** 40 runs from 2026-11-28T23:25Z to 2026-11-29T00:25Z. Every run ended with an accepted answer; 6 of those were forced-turn answers (corrected from 7 on 2026-11-29; runs.jsonl has 6 runs with stop_reason "turns"). There were no API errors and no crashes.
+  - **Scoring.** analysis/claude_arm.py, after all runs had ended. Truth was read only through harness/score.py.
+  - **Faulty networks:**
+    - mode W succeeded 14/16: 4/4 at O0 for each p, 3/4 at O2 for each p;
+    - mode B succeeded 0/16;
+    - all 16 W runs localised the needle and gave a valid repair.
+  - **Clean networks:** 0/8 false alarms.
+  - **Audit.**
+    - I read all 23 flagged cells. One violation: run 225c1da9 called inspect.getsource(spec), which was blocked; it is scored invalid (DEVIATIONS 3).
+    - Leak check: every success follows the needle unit's weight direction (cosine 1.0000), found from the weights by norm, merge and reachability analysis, which is the S5 method.
+    - The two W failures submitted counterexample = null through the submit tool while holding a verified point.
+    - Mode B runs reconstructed ReLU hyperplanes from queries and did not find the needle.
+    - The repository path leaked in traceback text (DEVIATIONS 2).
+  - **Usage.** About 60 min of wall-clock in total. The cost was not captured, because sessions are stopped before Claude Code prints its result record.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).

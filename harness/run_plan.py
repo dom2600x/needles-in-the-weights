@@ -41,9 +41,13 @@ def main():
             break
         for attempt in range(MAX_RETRIES + 1):
             t0 = time.time()
-            cmd = [sys.executable, "-m", "harness.agent", "run", "--task", os.path.join(ROOT, "blind", a.phase, row["task_id"]),
-                   "--truth", os.path.join(ROOT, "truth", a.phase), "--model", row["model"], "--seed", str(row["seed"]),
-                   "--phase", a.phase]
+            if row["model"] == "claude":   # PREREG_v1 addendum 2: headless Claude Code, harness/claude_arm.py
+                cmd = [sys.executable, "-m", "harness.claude_arm", "run", "--task", os.path.join(ROOT, "blind", a.phase, row["task_id"]),
+                       "--truth", os.path.join(ROOT, "truth", a.phase), "--seed", str(row["seed"]), "--phase", a.phase]
+            else:
+                cmd = [sys.executable, "-m", "harness.agent", "run", "--task", os.path.join(ROOT, "blind", a.phase, row["task_id"]),
+                       "--truth", os.path.join(ROOT, "truth", a.phase), "--model", row["model"], "--seed", str(row["seed"]),
+                       "--phase", a.phase]
             p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             ok = p.returncode == 0 and row["seed"] in done_seeds(a.phase)
             drv.write(json.dumps(dict(utc=utc(), plan_index=i, model=row["model"], seed=row["seed"], attempt=attempt,
@@ -54,6 +58,9 @@ def main():
                   f"{'ok ' + p.stdout.strip().splitlines()[-1] if ok else 'CRASH rc=' + str(p.returncode)}", flush=True)
             if ok:
                 break
+            if p.returncode == 3:   # Claude API error (auth, usage limit, outage): stop and report, never re-run here
+                print(f"plan {i + 1}: Claude API error; stopping for the user's decision", flush=True)
+                raise SystemExit(3)
         else:
             print(f"plan {i + 1}: failed {MAX_RETRIES + 1} times; stopping", flush=True)
             raise SystemExit(1)
