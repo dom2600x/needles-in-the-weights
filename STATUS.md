@@ -4,10 +4,9 @@
 G5 complete. Final report written: report/final_report.md, on branch claude/final-report, stacked on PR #7 (claude/g5-claude-arm). The report combines G2, G4 and G5.
 
 Not done:
-- the release of code, networks, prompts, transcripts and scorer. That is publishing and needs the user's OK. Released transcripts would include the traceback path text described in DEVIATIONS 2;
 - an independent re-coding of the Claude-arm strategy classes, which the report recommends.
 
-Release bundle: built locally by analysis/release.py into dist/ (not in Git) and described in RELEASE.md. Not published.
+Released 2026-11-29 as GitHub release study-v1 (https://github.com/dom2600x/needles-in-the-weights/releases/tag/study-v1). The tag is at dde6f46 on claude/final-report. Assets: needles-in-the-weights-dde6f46.tar.gz (sha256 1d6960febb9315f0…) and its .sha256 file. No licence chosen yet. PRs #7 and #8 are still unmerged.
 
 ## Log
 - 2026-11-23: Repository initialised with project instructions, pre-registration draft v0 and testbed/domain_check.py. No data collected.
@@ -168,6 +167,11 @@ Release bundle: built locally by analysis/release.py into dist/ (not in Git) and
     - regenerated scores and tables (Claude arm, pilot, G2 runs 1 and 2, checks.json, and the generated parts of the G4 and G5 reports) are byte-identical to the originals;
     - 214 tests pass, with a fresh venv holding only numpy, scipy and pytest.
   - **Left over.** dist/needles-in-the-weights-30351de, the first build before requirements.txt was added, is still on disk. I have not deleted it.
+
+- 2026-11-29 (session 7, cont.): The user said "Publish GitHub release".
+  - **Release.** I created study-v1 on the public repository: not a draft, not a pre-release. The tag is at dde6f46. The assets are the bundle and its sha256.
+  - **Check.** I downloaded the asset again and its sha256 matched.
+  - **Not done.** There is no licence. The G5 gate's release step is otherwise complete.
 
 ## Blockers
 - ~~B1~~ resolved in session 3 (native macOS shell).
