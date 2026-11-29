@@ -7,6 +7,8 @@
 ANSWERS.md is the coder's reply, pasted as it came. Attempts are numbered and logged. Only the first
 complete table is scored (addendum 4); later complete tables are refused. --out DIR writes everything
 to DIR instead (for testing the script; nothing is logged in the repository).
+--not-coded R29-R40 marks rows the coder says it did not actually code (for example because its
+interface cut the packet short); those rows count as missing, so the attempt is logged as incomplete.
 """
 import argparse, json, os, re
 from datetime import datetime, timezone
@@ -59,6 +61,7 @@ def main():
     ap.add_argument("answers")
     ap.add_argument("--coder", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--not-coded", default="", help="labels the coder did not code, e.g. R29-R40 or R03,R07")
     a = ap.parse_args()
     out_dir = a.out or os.path.join(ROOT, "report", "recode")
     os.makedirs(out_dir, exist_ok=True)
@@ -70,9 +73,15 @@ def main():
     n = len(log) + 1
     open(os.path.join(out_dir, f"answers_{n}.md"), "w").write(text)
     rows = parse(text)
+    skip = set()
+    for part in filter(None, a.not_coded.replace(" ", "").split(",")):
+        lo, _, hi = part.partition("-")
+        skip |= {f"R{i:02d}" for i in range(int(lo[1:]), int((hi or lo)[1:]) + 1)}
+    for l in skip:
+        rows.pop(l, None)
     probs = problems(rows)
     entry = dict(attempt=n, utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), coder=a.coder,
-                 rows=len(rows), complete=not probs, problems=probs[:20])
+                 rows=len(rows), not_coded=sorted(skip), complete=not probs, problems=probs[:20])
     with open(log_p, "a") as fh:
         fh.write(json.dumps(entry) + "\n")
     if probs:
